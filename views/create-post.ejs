@@ -1,0 +1,61 @@
+<%- include('layout-start', { pageTitle: 'Create New Post' }) %>
+
+<div class="max-w-4xl mx-auto mt-8">
+    
+    <div class="bg-white p-6 sm:p-10 rounded-xl shadow-2xl border border-gray-100">
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-8 text-center border-b pb-4">
+            Publish New Article
+        </h1>
+
+        <!-- Error Display -->
+        <% if (errors && errors.length > 0) { %>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                <strong class="font-bold">Submission Failed!</strong>
+                <ul class="mt-2 list-disc list-inside">
+                    <% errors.forEach(error => { %>
+                        <li><%= error %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/create-post" method="POST" class="space-y-6">
+            
+            <!-- Post Title Input -->
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Post Title</label>
+                <input type="text" id="title" name="title" required
+                       class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg font-semibold transition duration-150"
+                       placeholder="A Great Title for Your Article"
+                       value="<%= typeof post !== 'undefined' ? post.title : '' %>">
+            </div>
+
+            <!-- Post Body Input (Markdown Editor) -->
+            <div>
+                <label for="body" class="block text-sm font-medium text-gray-700 mb-2">
+                    Content (Supports Markdown)
+                </label>
+                <textarea id="body" name="body" rows="18" required
+                          class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 font-mono text-sm resize-y transition duration-150"
+                          placeholder="Start writing your content here. Use **bold**, *italics*, and markdown headings (#)!"
+                          ><%= typeof post !== 'undefined' ? post.body : '' %></textarea>
+            </div>
+
+            <!-- Submission Button -->
+            <div>
+                <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 transform hover:scale-[1.005]">
+                    Publish Article
+                </button>
+            </div>
+        </form>
+        
+        <p class="mt-6 text-center text-sm text-gray-500">
+            Your content will be sanitized and saved securely.
+        </p>
+        
+    </div>
+</div>
+
+<%- include('layout-end') %>

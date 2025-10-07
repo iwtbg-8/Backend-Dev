@@ -1,0 +1,280 @@
+/*
+ * Inspired by Finemagazi / High-End Magazine Aesthetic.
+ * Focuses on minimalist design, powerful typography, and clean, narrow reading columns.
+ */
+
+/* --- 1. Root Variables (Minimalist Palette) --- */
+:root {
+    --color-primary: #000000;       /* Pure Black for text and strong borders */
+    --color-secondary: #333333;     /* Dark Gray for subtle elements and footer */
+    --color-accent: #0077b6;        /* Subtle, deep blue for links and focus (instead of yellow) */
+    --color-text-body: #1a1a1a;     /* Near Black for optimal reading contrast */
+    --color-text-meta: #6b7280;     /* Muted gray for metadata */
+    --color-background: #ffffff;    /* Clean White background */
+    --color-border-light: #eeeeee;  /* Very light gray for separators */
+    --color-border-strong: #cccccc; /* Medium gray for layout division */
+}
+
+/* --- 2. Base & Typography --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-body);
+    line-height: 1.7; /* Generous line height for magazine feel */
+    scroll-behavior: smooth; 
+}
+
+a {
+    color: var(--color-accent); /* Links use the subtle blue */
+    text-decoration: none;
+    transition: color 0.2s, opacity 0.2s;
+    font-weight: 500;
+}
+
+a:hover {
+    color: var(--color-primary); /* Links turn black on hover for high contrast */
+    opacity: 0.8;
+}
+
+/* --- 3. Layout & Container --- */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    padding-top: 3rem; 
+    padding-bottom: 5rem;
+}
+
+/* --- 4. Header & Navigation --- */
+header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border-light); /* Very thin, clean border */
+    padding: 1rem 0;
+}
+
+.nav-content {
+    /* Use flex space-between for logo and controls */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.logo {
+    font-size: 1.8rem; 
+    font-weight: 900;
+    color: var(--color-primary);
+    letter-spacing: -0.05em; 
+    text-transform: uppercase;
+}
+
+/* --- 5. Button Styling --- */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 4px; /* Slight rounding for a refined edge */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    border: 1px solid var(--color-primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+.btn-primary {
+    background-color: var(--color-primary); 
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary); 
+    border-color: var(--color-secondary);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-strong); 
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-border-light);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Error List Styling */
+.error-list {
+    list-style: none;
+    padding: 1.25rem 2rem;
+    margin: 1rem auto 2rem;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+    border-radius: 4px;
+    max-width: 900px;
+    font-weight: 500;
+}
+
+/* --- 6. Post List & Preview (Index Page) --- */
+
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0; 
+    margin-top: 2rem;
+    padding-bottom: 0;
+    border-top: 1px solid var(--color-border-light); /* Single top border */
+}
+
+/* Single Post Preview Card */
+.post-preview {
+    background-color: var(--color-background);
+    padding: 2.5rem 0; /* Vertical padding only */
+    border-bottom: 1px solid var(--color-border-light); /* Thin separator */
+    transition: background-color 0.2s;
+}
+
+.post-preview:hover {
+    background-color: #fafafa; /* Very subtle hover */
+}
+
+.post-preview h2 {
+    font-size: 1.8rem; 
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+/* Post Metadata */
+.post-preview .meta {
+    font-size: 0.8rem; 
+    color: var(--color-text-meta);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em; /* Wide letter spacing for distinction */
+}
+
+/* --- 7. Single Post Content (`.markdown-content`) --- */
+
+/* The main post container should enforce a narrow reading width */
+.post-narrow-container {
+    max-width: 650px; /* Crucial: Narrow reading column */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3.5rem 0; /* Padding inside the centered column */
+    border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* Article Title */
+.post-narrow-container .post-title {
+    font-size: 3.5rem; /* Massive, impactful title */
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+}
+
+/* Author block needs strong visual separation */
+.post-author-meta {
+    font-size: 0.85rem;
+    color: var(--color-text-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* Base text size for reading flow */
+.markdown-content {
+    font-size: 1.15rem; /* Larger base font */
+    line-height: 1.8;
+    color: var(--color-text-body);
+}
+
+/* Headings */
+.markdown-content h1, 
+.markdown-content h2, 
+.markdown-content h3 {
+    margin-top: 3rem; 
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+
+.markdown-content h2 { 
+    font-size: 1.75rem; 
+}
+
+.markdown-content h3 { 
+    font-size: 1.3rem; 
+    font-weight: 600;
+    border-left: 3px solid var(--color-accent); /* Subtle accent marker */
+    padding-left: 0.75rem;
+}
+
+/* Blockquotes (Subtle background, strong border) */
+.markdown-content blockquote {
+    margin: 2.5rem 0;
+    padding: 1.75rem; 
+    border-left: 4px solid var(--color-accent); 
+    background-color: #f7f7f7; 
+    color: var(--color-secondary);
+    font-style: italic; 
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* Code Blocks */
+.markdown-content pre {
+    background-color: #f0f0f0; 
+    color: var(--color-secondary); 
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-strong);
+    font-family: 'Consolas', 'Menlo', monospace; 
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Inline Code */
+.markdown-content code {
+    background-color: #f0f0f0; 
+    color: var(--color-primary); 
+    padding: 0.2em 0.4em;
+    font-family: 'Consolas', 'Menlo', monospace;
+    font-size: 0.95em;
+}
+
+/* --- 8. Form Card Styles (Login/Create/Edit) --- */
+.auth-card, .form-card {
+    max-width: 500px; 
+    margin: 5rem auto 3rem; 
+    background-color: var(--color-background);
+    padding: 3rem; 
+    border: 1px solid var(--color-border-strong); /* Simple, clean border */
+}
+
+/* Inputs within forms */
+.form-card input,
+.form-card textarea,
+.auth-card input {
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0;
+    padding: 0.75rem 1rem;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.auth-card input:focus {
+    border-color: var(--color-primary); 
+    box-shadow: 0 0 0 1px var(--color-primary); 
+    outline: none;
+}

@@ -1,0 +1,59 @@
+<%- include('layout-start', { pageTitle: 'Create New Article' }) %>
+
+<!-- Using the .form-card class defined in main.css for stark, bordered styling -->
+<div class="form-card mx-auto mt-12 mb-12">
+    
+    <!-- Header -->
+    <h1 class="text-3xl font-bold text-center mb-6 pt-0 pb-3 border-b-2 border-gray-100">
+        Write a New Article
+    </h1>
+
+    <!-- Error Display -->
+    <% if (errors && errors.length > 0) { %>
+        <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 mb-6" role="alert">
+            <strong class="font-bold">Error:</strong>
+            <ul class="mt-1 list-disc list-inside ml-4">
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <!-- Form -->
+    <form action="/create-post" method="POST" class="space-y-6">
+        
+        <!-- Post Title Input -->
+        <div>
+            <label for="title" class="block text-sm font-medium text-gray-700 mb-2">TITLE</label>
+            <input type="text" id="title" name="title" required
+                   class="block w-full px-4 py-3 border border-gray-400 focus:border-black text-lg font-semibold transition duration-150"
+                   placeholder="A Bold and Relevant Headline"
+                   value="<%= (typeof post !== 'undefined' && post.title) ? post.title : '' %>">
+        </div>
+
+        <!-- Post Body Input (Markdown Editor) -->
+        <div>
+            <label for="body" class="block text-sm font-medium text-gray-700 mb-2">
+                CONTENT (Markdown Supported)
+            </label>
+            <textarea id="body" name="body" rows="18" required
+                      class="block w-full px-4 py-3 border border-gray-400 focus:border-black font-mono text-sm resize-y transition duration-150"
+                      placeholder="Start writing your article here. Use **bold**, *italics*, and #headings."
+                      ><%= (typeof post !== 'undefined' && post.body) ? post.body : '' %></textarea>
+        </div>
+
+        <!-- Submission Button -->
+        <div>
+            <button type="submit" class="btn btn-primary w-full py-3 px-4 shadow-none">
+                PUBLISH ARTICLE
+            </button>
+        </div>
+    </form>
+    
+    <div class="mt-6 text-center text-sm text-gray-500 border-t pt-4 mt-8">
+        Your content is saved securely.
+    </div>
+</div>
+
+<%- include('layout-end') %>

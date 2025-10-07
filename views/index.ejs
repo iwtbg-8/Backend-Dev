@@ -1,0 +1,77 @@
+<%- include('layout-start', { pageTitle: 'Home' }) %>
+
+<div class="space-y-10">
+    <!-- Header Message -->
+    <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight text-center">
+        Welcome to The Simple Blog
+    </h1>
+    
+    <% if (posts.length === 0) { %>
+        <!-- Empty State -->
+        <div class="text-center py-16 bg-white rounded-xl shadow-lg border border-gray-100">
+            <p class="text-xl text-gray-600 mb-4">No posts found yet.</p>
+            <% if (locals.user) { %>
+                <p class="text-gray-500">Time to <a href="/create-post" class="text-blue-600 hover:underline font-medium">create your first post</a>!</p>
+            <% } else { %>
+                <p class="text-gray-500">Check back soon for new content.</p>
+            <% } %>
+        </div>
+    <% } else { %>
+        <!-- Posts Grid -->
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            
+            <% posts.forEach(post => { %>
+                <!-- Single Post Card -->
+                <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 flex flex-col">
+                    
+                    <div class="p-6 flex flex-col flex-grow">
+                        <!-- Post Metadata -->
+                        <div class="text-xs text-gray-500 mb-2">
+                            <%= new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %>
+                        </div>
+                        
+                        <!-- Post Title (Clickable) -->
+                        <h2 class="text-2xl font-bold mb-3 line-clamp-2">
+                            <a href="/post/<%= post.id %>" class="text-gray-800 hover:text-blue-600 transition duration-150">
+                                <%= post.title %>
+                            </a>
+                        </h2>
+                        
+                        <!-- Post Summary -->
+                        <!-- Display a snippet of the sanitized content -->
+                        <p class="text-gray-600 mb-6 flex-grow line-clamp-3">
+                            <% 
+                                // Safely display a snippet of the content
+                                let summary = post.body.substring(0, 150) + (post.body.length > 150 ? '...' : '');
+                            %>
+                            <%= summary %>
+                        </p>
+                        
+                        <!-- Actions and Read More -->
+                        <div class="flex items-center justify-between mt-4 border-t pt-4">
+                            <!-- Read More Link -->
+                            <a href="/post/<%= post.id %>" class="text-blue-600 font-semibold hover:text-blue-700 transition duration-150 flex items-center">
+                                Read More 
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                            
+                            <!-- Edit Button (Only visible to the author) -->
+                            <% if (locals.user && locals.user.userid === post.user_id) { %>
+                                <a href="/edit-post/<%= post.id %>" class="text-sm font-medium text-amber-600 hover:text-amber-700 transition duration-150 border border-amber-300 px-3 py-1 rounded-full">
+                                    Edit
+                                </a>
+                            <% } %>
+                        </div>
+                        
+                    </div>
+                </article>
+            <% }) %>
+
+        </div>
+    <% } %>
+
+</div>
+
+<%- include('layout-end') %>

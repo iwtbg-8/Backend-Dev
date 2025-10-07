@@ -1,0 +1,15 @@
+<header>
+<link rel="stylesheet" href="../public/main.css">
+<div class="container nav-content">
+<a href="/" class="logo">The Blog of One</a>
+<div class="auth-controls">
+<% if (user) { %>
+<a href="/create-post" class="btn btn-primary">Create New Post</a>
+<span class="text-light">Logged in as <%= user.ourname %></span>
+<a href="/logout" class="btn btn-secondary">Logout</a>
+<% } else { %>
+<a href="/login" class="btn btn-secondary">Author Login</a>
+<% } %>
+</div>
+</div>
+</header>

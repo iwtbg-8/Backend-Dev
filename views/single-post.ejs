@@ -1,0 +1,68 @@
+<%- include('layout-start', { pageTitle: post.title }) %>
+
+<!-- Main Post Container (Styling adjusted for high-contrast theme) -->
+<div class="max-w-4xl mx-auto post-body">
+    
+    <!-- Header and Metadata -->
+    <header class="pb-6 border-b border-gray-200 mb-8">
+        <!-- Edit Button (Only visible to author) -->
+        <% if (locals.user && locals.user.userid === post.user_id) { %>
+            <div class="flex justify-end mb-4">
+                <a href="/edit-post/<%= post.id %>" class="btn btn-secondary text-sm font-medium">
+                    Edit Post
+                </a>
+            </div>
+        <% } %>
+
+        <!-- Use .post-title class from CSS -->
+        <h1 class="post-title">
+            <%= post.title %>
+        </h1>
+        
+        <!-- Author and Date -->
+        <div class="mt-4 text-gray-500 text-base flex items-center space-x-4">
+            <span class="font-medium text-gray-700">By <%= post.author_name %></span>
+            <span class="text-xs"> • </span>
+            
+            <% 
+                // FIX for EJS SyntaxError: Define the formatted date within a scriptlet block 
+                // to prevent the complex JS expression from confusing the EJS parser.
+                const formattedDate = new Date(post.created_at).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }); 
+            %>
+            <span>
+                Published on <%= formattedDate %>
+            </span>
+        </div>
+    </header>
+
+    <!-- Post Content Body -->
+    <section class="markdown-content">
+        <%- post.body %>
+    </section>
+
+    <!-- Post Footer: Delete button and link back to index -->
+    <footer class="mt-12 pt-8 border-t border-gray-200 flex justify-between items-center">
+        <a href="/" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition duration-150">
+            &larr; Back to all articles
+        </a>
+
+        <% if (locals.user && locals.user.userid === post.user_id) { %>
+            <!-- 
+                NOTE: The browser's `confirm()` function has been removed as it is disallowed. 
+                For user confirmation, a custom, visible modal UI must be implemented here.
+            -->
+            <form action="/delete-post/<%= post.id %>" method="POST">
+                <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-700 transition duration-150">
+                    Delete Post
+                </button>
+            </form>
+        <% } %>
+    </footer>
+
+</div>
+
+<%- include('layout-end') %>
